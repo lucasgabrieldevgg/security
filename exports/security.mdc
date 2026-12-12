@@ -1,7 +1,7 @@
 ---
 description: defensive application security skill for AI-built web apps — write-secure defaults, OWASP/CWE-grounded audits with false-positive gates, hack-me proof workflow on your own localhost app, pre-deploy gates. Apply when writing or reviewing code that touches auth, payments, database access, secrets, uploads, webhooks, or user data — and whenever the user asks "is this safe?", "audit this", "harden my app", or "hack me".
 globs:
-alwaysApply: true
+alwaysApply: false
 ---
 
 # security (Cursor rules export)
