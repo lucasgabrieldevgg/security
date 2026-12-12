@@ -1,4 +1,10 @@
+<p align="center"><img src="assets/logo.svg" width="72" alt="security logo"></p>
+
 # security
+
+> Defensive security for AI-built web apps — prove it, then fix the class.
+
+**English** · [Português](README.pt-BR.md)
 
 A big skill for **defensive application security** — the kind AI-built web apps actually need. Born from merging the best security skills found on GitHub (the vibe-coded-app auditors, the SAST skill packs, the OWASP-grounded reviewers, and the "hack your own app" provers) into one discipline: write secure by default, audit with precision, prove with real requests.
 
