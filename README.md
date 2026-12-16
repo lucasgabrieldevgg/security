@@ -34,7 +34,7 @@ Plus a Cursor rules export at `exports/security.mdc`.
 
 **Claude Code / GLM / any SKILL.md host:**
 ```bash
-git clone https://github.com/lucasgabrieldevgg/security.git ~/.claude/skills/security
+git clone https://github.com/lucsdevgg/security.git ~/.claude/skills/security
 ```
 
 **Cursor:** copy `exports/security.mdc` to `.cursor/rules/security.mdc`.
