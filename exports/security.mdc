@@ -6,7 +6,7 @@ alwaysApply: false
 
 # security (Cursor rules export)
 
-The condensed form of the `security` skill — the full skill lives at github.com/lucasgabrieldevgg/security; this file carries the operating rules.
+The condensed form of the `security` skill — the full skill lives at github.com/lucsdevgg/security; this file carries the operating rules.
 
 ## The security contract
 
@@ -57,4 +57,4 @@ RLS/rules test passed on schema changes (insert as A, read as B, expect denial) 
 If not, it's not done. Security ships at *proven and patched* — not at *probably fine*.
 
 ---
-Sources & attribution: this export condenses the `security` skill (github.com/lucasgabrieldevgg/security), an original synthesis (MIT) merging kulchankas/paranoid (MIT), raroque/vibe-security-skill (MIT), utkusen/sast-skills (MIT), UnitOneAI/SecuritySkills (MIT), allsmog/vuln-scout (MIT), bridge-mind/BridgeSecurity (MIT), ivan-sincek/threat-modeling-agent-skills (MIT), and izaurogabriel-hash/cyberseguranca (MIT), with the misuse-resistant-API concept from Trail of Bits' skills (CC BY-SA 4.0, concept only, no text copied). Full credits and the surveyed-but-excluded list: ATTRIBUTION.md in the repo.
+Sources & attribution: this export condenses the `security` skill (github.com/lucsdevgg/security), an original synthesis (MIT) merging kulchankas/paranoid (MIT), raroque/vibe-security-skill (MIT), utkusen/sast-skills (MIT), UnitOneAI/SecuritySkills (MIT), allsmog/vuln-scout (MIT), bridge-mind/BridgeSecurity (MIT), ivan-sincek/threat-modeling-agent-skills (MIT), and izaurogabriel-hash/cyberseguranca (MIT), with the misuse-resistant-API concept from Trail of Bits' skills (CC BY-SA 4.0, concept only, no text copied). Full credits and the surveyed-but-excluded list: ATTRIBUTION.md in the repo.

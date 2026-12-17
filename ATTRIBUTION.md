@@ -23,7 +23,7 @@
 
 ## Standards referenced
 
-- **OWASP Top 10:2021** — category names (A01–A10) used for report alignment; © OWASP Foundation, CC BY-SA 4.0; identifiers and category names referenced, no creative content reproduced.
+- **OWASP Top 10:2025** — category names (A01–A10) used for report alignment (2021 edition superseded; anchors remapped 2026-12-17); © OWASP Foundation, CC BY-SA 4.0; identifiers and category names referenced, no creative content reproduced.
 - **CWE** (Common Weakness Enumeration, CWE-79/89/22/78/287/639/798/798/915/918…) — MITRE identifiers referenced for precision.
 - **STRIDE** — the public threat-classification framework originated at Microsoft; used via the `ivan-sincek` skill above.
 

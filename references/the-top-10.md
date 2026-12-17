@@ -33,7 +33,7 @@ New route ships with no auth because "the frontend never calls it that way." Att
 **Spot:** route/handler/server-action with no auth middleware or session check; admin or internal routes guessable by name; API routes that assume the UI's nav guard is the security. **Fix:** deny by default — a shared `requireAuth` wrapper on everything, and public routes are the annotated exception.
 → `auth-access.md`
 
-### 3. Trusting the client (CWE-602 / CWE-915 — OWASP A01/A04)
+### 3. Trusting the client (CWE-602 / CWE-915 — OWASP A01/A06:2025)
 
 Permission checks, prices, roles, quotas, or feature gates enforced only in the browser; the server accepts whatever arrives.
 
@@ -47,7 +47,7 @@ const price = await priceFor(req.body.sku);
 **Spot:** `if (user.isAdmin)` in frontend code with no server twin; amounts, roles, `isAdmin`, or `tier` read from the request body; plan limits enforced in the UI only. **Fix:** the server re-derives and re-checks everything that costs money or grants power.
 → `auth-access.md`, `secrets-config.md`
 
-### 4. Injection: SQL / command / XSS / path (CWE-89, 78, 79, 22 — OWASP A03)
+### 4. Injection: SQL / command / XSS / path (CWE-89, 78, 79, 22 — OWASP A05:2025)
 
 String-built queries and commands, unescaped HTML, user input in file paths.
 
@@ -62,42 +62,42 @@ fs.readFile(`/data/${req.query.name}`);                     // ✗ ../../etc/pas
 **Spot:** template strings or `+` around SQL, shell, HTML, or paths; `innerHTML`, `dangerouslySetInnerHTML`, `v-html`; `exec`/`eval` with dynamic input; ORM `raw`/`Unsafe`/`literal` APIs. **Fix:** parameterize, use `textContent`, pass argv arrays not shell strings, allow-list + `path.basename` for file names.
 → `injection.md`
 
-### 5. Insecure database / BaaS rules (CWE-732 / CWE-284 — OWASP A01/A05)
+### 5. Insecure database / BaaS rules (CWE-732 / CWE-284 — OWASP A01/A02:2025)
 
 Supabase table with RLS off; Firebase rules `allow read, write: if true`. The anon key is public by design — so the rules *are* the security, and they're open.
 
 **Spot:** RLS disabled on a table with real data; any policy that resolves to `true` or merely `auth.uid() IS NOT NULL` for broad operations; a service-role key used from the client. **Fix:** RLS on with `FORCE`, deny-by-default policies scoped to `auth.uid()` (with `WITH CHECK`), service keys server-side only.
 → `auth-access.md`
 
-### 6. Leaked secrets (CWE-798 — OWASP A02/A07)
+### 6. Leaked secrets (CWE-798 — OWASP A04/A07:2025)
 
 API keys hardcoded in source, `.env` committed, keys inlined into the client bundle via `NEXT_PUBLIC_…` / `VITE_…`, secrets echoed in error responses or logs.
 
 **Spot:** high-entropy strings in source; `.env*` tracked by git; server keys under a client-exposed env prefix; tokens in log lines. **Fix:** env only, server only, rotate anything that ever shipped, pre-commit secret scanning.
 → `secrets-config.md`
 
-### 7. SSRF — server fetches a user-supplied URL (CWE-918 — OWASP A10)
+### 7. SSRF — server fetches a user-supplied URL (CWE-918 — OWASP A01:2025, SSRF merged into Broken Access Control)
 
 Webhook testers, link previews, image proxies, "import from URL." The server fetches attacker-chosen URLs and can be pointed at cloud metadata (`169.254.169.254`) or internal services.
 
 **Spot:** `fetch`/`axios`/`requests` where the URL (or host) comes from the user, including indirect paths (URL stored in DB by a user). **Fix:** allow-list schemes and hosts, resolve DNS and block private/link-local ranges, disable redirects into them, cap response size.
 → `injection.md`
 
-### 8. Weak authn/session crypto (CWE-327/330/916, CWE-384 — OWASP A02/A07)
+### 8. Weak authn/session crypto (CWE-327/330/916, CWE-384 — OWASP A04/A07:2025)
 
 `Math.random()` for tokens, MD5/SHA-1 for passwords, JWT `alg: none` or unsigned acceptance, plaintext password compare, sessions not rotated on login, predictable reset tokens, tokens in `localStorage`.
 
 **Spot:** the functions above; `bcrypt` cost < 12; `===` on HMAC digests (timing); JWT verified without pinning the algorithm and issuer/audience. **Fix:** Argon2id/bcrypt ≥ 12, `crypto.randomUUID()`/`randomBytes` for tokens, `alg` allow-list, `HttpOnly`+`SameSite`+`Secure` cookies, constant-time compares, session rotation on privilege change.
 → `auth-access.md`, `secrets-config.md`
 
-### 9. Unvalidated input / mass assignment / business-logic gaps (CWE-20, CWE-915 — OWASP A03/A04)
+### 9. Unvalidated input / mass assignment / business-logic gaps (CWE-20, CWE-915 — OWASP A05/A06:2025)
 
-Whole request body spread onto a model update (users set `isAdmin: true`); missing schema validation; negative quantities; unchecked state transitions; missing rate limits on login and expensive AI calls (CWE-770, OWASP A04/A07).
+Whole request body spread onto a model update (users set `isAdmin: true`); missing schema validation; negative quantities; unchecked state transitions; missing rate limits on login and expensive AI calls (CWE-770, OWASP A06/A07:2025).
 
 **Spot:** `{...req.body}` into an update; schemas without `.strict()`; endpoints that spend money or call LLMs with no per-user cap. **Fix:** schema-validate at the boundary (Zod/Pydantic, strict), allow-list updatable fields, server-side rate limits keyed on user + IP, quotas on metered resources.
 → `injection.md`, `pre-deploy.md`
 
-### 10. Missing headers, misconfigured CORS, verbose errors (CWE-16 / CWE-209 — OWASP A05)
+### 10. Missing headers, misconfigured CORS, verbose errors (CWE-16 / CWE-209 — OWASP A02/A10:2025)
 
 No CSP/HSTS; `Access-Control-Allow-Origin: *` with credentials; stack traces and raw driver errors returned to clients; PII in logs.
 
@@ -112,8 +112,20 @@ No CSP/HSTS; `Access-Control-Allow-Origin: *` with credentials; stack traces and
 - **File upload trust** — content-type from the client believed, uploads served from the app origin, no size cap (CWE-434).
 - **Open redirects** — `redirect(req.query.next)` (CWE-601).
 - **LLM integration abuse** — exposed provider keys, no usage caps, prompt injection flowing into rendered output or tool calls (OWASP LLM Top 10 alignment).
-- **Dependency risk** — unpinned versions, typosquats, install-scripts running in CI (OWASP A06).
+- **Dependency risk** — unpinned versions, typosquats, install-scripts running in CI (OWASP A03:2025 Software Supply Chain Failures).
 - **GraphQL** — unbounded depth/batching, unauthenticated resolvers.
 - **Race conditions** — double-submit on checkout/claim flows; TOCTOU on limits.
 
-Use the OWASP Top 10:2021 category names (A01–A10) in user-facing reports, plus the CWE anchor when precision helps; when a finding fits none cleanly, say the concrete class instead of forcing a bucket.
+Use the **OWASP Top 10:2025** category names in user-facing reports (current
+edition; 2021 is superseded), plus the CWE anchor when precision helps; when
+a finding fits none cleanly, say the concrete class instead of forcing a bucket.
+2025 map: A01 Broken Access Control (SSRF merged in) · A02 Security
+Misconfiguration · A03 Software Supply Chain Failures (expands 2021 A06) ·
+A04 Cryptographic Failures · A05 Injection · A06 Insecure Design ·
+A07 Authentication Failures · A08 Software or Data Integrity Failures ·
+A09 Security Logging and Alerting Failures · A10 Mishandling of Exceptional
+Conditions (new — errors that fail open or leak). Two audit consequences:
+supply-chain is now its own sweep (lockfile integrity, install scripts,
+provenance), and exceptional-conditions gets a pass (error paths must fail
+closed, never leak stack/PII). Source: OWASP Top 10:2025 (CC BY-SA 4.0),
+https://owasp.org/www-project-top-ten/ — verified 2026-12-17.
